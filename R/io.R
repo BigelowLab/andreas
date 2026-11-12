@@ -19,8 +19,9 @@ write_copernicus = function(x, db, path = ".", check_path = TRUE){
 
 #' @export
 #' @rdname write_copernicus
-write_andreas = function(x, db, path = ".", check_path = TRUE){
-  write_copernicus(x, db, path = ".", check_path = TRUE)
+#' @param ... other arguments for [write_copernicus()]
+write_andreas = function(x, db, ...){
+  write_copernicus(x, db, ...)
 }
 
 
