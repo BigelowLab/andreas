@@ -56,8 +56,8 @@ merge_database = function(path = copernicus_path("chfc"),
     d = decompose_dataset_id(db$id)
     db = db |>
       dplyr::mutate(pref_order = d$pref_order) |>
-      dplyr::arrange(.data$date, .data$depth, .data$name, .data$pref_order) |>
-      dplyr::group_by(.data$date, .data$depth, .data$name) |>
+      dplyr::arrange(.data$date, .data$period, .data$depth, .data$name, .data$pref_order) |>
+      dplyr::group_by(.data$date, .data$period, .data$depth, .data$name) |>
       dplyr::slice_head(n=1) |>
       dplyr::select(-dplyr::all_of("pref_order"))
   }

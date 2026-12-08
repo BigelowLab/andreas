@@ -10,8 +10,11 @@ suppressPackageStartupMessages({
 phy_names = c("sal_sur", "siconc_sur", "sithick_sur", "temp_bot", "temp_sur", 
               "uo_sur", "usi_sur", "vo_sur", "vsi_sur", "zos_zos")
 
-dd = c(anfc = "chfc/GLOBAL_ANALYSISFORECAST_PHY_001_024", 
-       my = "chfc/GLOBAL_MULTIYEAR_PHY_001_030")
+region = "chfc"
+dd = file.path(region,
+               c("GLOBAL_ANALYSISFORECAST_PHY_001_024", 
+                 "GLOBAL_MULTIYEAR_PHY_001_030")) |>
+  rlang::set_names(c("anfc", "my"))
 path = sapply(dd, andreas::copernicus_path)
 DBS = lapply(path, andreas::read_database)
 
